@@ -30,33 +30,13 @@ Dois níveis de objetivo na equipe:
 
 ## 3. Task 2 (atual): busca colaborativa com três TurtleBots 4
 
-O enunciado é a imagem `task_multi_agentes.jpeg`, na raiz do repositório. Ela está no `.gitignore`: não chega a outra máquina por `git pull`. O resumo abaixo é uma transcrição dela; em caso de divergência, vale a imagem.
+O enunciado é a imagem `task_multi_agentes.jpeg`, na raiz do repositório. A transcrição literal está em `docs/contexto/enunciado-task2.md`: leia o texto em vez de abrir a imagem. O plano de execução está em `docs/plano-task2.md`.
 
-Até 4 objetos por rodada, pedidos em linguagem natural e em posições desconhecidas. A LLM decide busca, confirmação e retorno. Etapas: saída dos docks → busca distribuída → detecção e aviso → confirmação por outro robô → retorno aos docks.
-
-| # | Requisito | Enunciado |
-|---|---|---|
-| 1 | Mapeamento e localização | Mapa único; três robôs no mesmo referencial |
-| 2 | Percepção visual | Identificar os objetos e estimar suas posições no mapa |
-| 3 | Arquitetura multiagente | Coordenador + um agente por robô; mesma LLM central |
-| 4 | Reasoning | Distribuir a busca, revisar o plano e decidir quando retornar |
-| 5 | Memória e comunicação | Áreas visitadas e estados: não encontrado, localizado, concluído |
-| 6 | Execução | Metas válidas para o Nav2, da saída ao reacoplamento nos docks |
-| 7 | Confirmação cruzada | Outro robô verifica o alvo enquanto a busca continua |
-| 8 | Supervisão | Mapa, objetos, tempo restante e decisões numa só visão |
-
-**Entregas:** código, configurações e instruções de execução; diagrama dos agentes, ferramentas e comunicação; demonstração completa (docks → busca → confirmação → docks); registro de observações, decisões, objetos concluídos e tempos; relatório com resultados, intervenções, falhas e limitações.
-
-**Regras e pontuação (rodadas alternadas):**
-
-- 10 min por rodada, do comando de início até os três reacoplados.
-- Objeto concluído: detectado por um robô e confirmado por outro, dentro da tolerância.
-- Mais objetos concluídos vence; no empate, o menor tempo.
-- O retorno dos três aos docks no prazo é obrigatório.
+Em uma linha: até 4 objetos por rodada, pedidos em linguagem natural, buscados por três robôs em 10 min; um robô detecta, outro confirma, e os três voltam às docas no prazo.
 
 ### Perguntas em aberto
 
-- [ ] Data de entrega, e se "pronto" é em simulação ou no robô real
+- [ ] Data de entrega. Em 2026-11-30 o Roberto dividiu o trabalho em uma semana na simulação e outra nos robôs reais (`docs/plano-task2.md`); a prova em si é no robô real?
 - [ ] Onde será a prova (o laboratório atual?) e quais são os objetos
 - [ ] A "LLM central" pode ser um modelo local (Ollama), ou a prova exige outro
 - [ ] O terceiro robô já está disponível? Qual é o namespace dele

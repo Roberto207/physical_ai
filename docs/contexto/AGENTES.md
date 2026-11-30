@@ -2,7 +2,7 @@
 
 Este arquivo reúne as regras que o Roberto já definiu para o Claude Code na máquina dele e que agentes de IA em outra máquina também precisam seguir. Leia inteiro antes de agir. Se uma regra aqui conflitar com um pedido, pare e pergunte ao Roberto.
 
-Origem: memória do Claude Code do Roberto, copiada em 2026-11-16 e revisada em 2026-11-18, 2026-11-26 e 2026-11-30 (recomeço do repositório para a task 2). Se a memória mudar, este arquivo pode ficar desatualizado.
+Origem: memória do Claude Code do Roberto, copiada em 2026-11-16 e revisada em 2026-11-18, 2026-11-26 e 2026-11-30 (recomeço do repositório para a task 2; depois, plano e specs). Se a memória mudar, este arquivo pode ficar desatualizado.
 
 ## 1. Guardrails do TurtleBot 4 físico (obrigatórios)
 
@@ -23,16 +23,16 @@ Como aplicar:
 ## 2. Projeto e prazo
 
 - Roberto é bolsista no projeto AKCIT de Physical AI (INF-UFG, cerca de 10 meses).
-- Em andamento desde 2026-11-30: task 2, busca colaborativa com três TurtleBots 4. Enunciado: `task_multi_agentes.jpeg`; detalhes em `docs/contexto/projeto.md`.
+- Em andamento desde 2026-11-30: task 2, busca colaborativa com três TurtleBots 4. Enunciado transcrito em `docs/contexto/enunciado-task2.md` (leia o texto, não a imagem); plano em `docs/plano-task2.md`; specs em `docs/specs/`.
 - Task 1 (patrulha e LLM no TurtleBot 4): encerrada no repositório, estado na tag `task1-concluida`. O prazo informado para ela era por volta de 20/dez/2026, sem data confirmada. O prazo da task 2 não foi informado.
 - Carga: cerca de 8 horas por semana.
 - Priorize o que o enunciado da task 2 pede e deixe o resto para depois.
-- Pendência em aberto: "pronto" significa em simulação ou no robô real? Não assuma.
+- Desde 2026-11-30: semana 1 em simulação, semana 2 nos robôs reais (`docs/plano-task2.md`). Se a prova exige o robô real continua em aberto.
 
 ## 3. Distro, simulação e validação
 
 - Tudo é **ROS 2 Humble**, o mesmo do robô.
-- Simulação na task 2: ainda não decidida. Não assuma que existe nem que está descartada.
+- Simulação na task 2: Ignition Fortress no PC do laboratório, mundo `warehouse` oficial (`docs/decisoes/ADR-006-simulacao-pc-do-lab-warehouse.md`). Nunca no notebook.
 - Valida-se primeiro sem mover o robô: parte pura em testes sem ROS, depois leitura de tópicos e verificação de localização e Nav2 sem enviar meta.
 - Papel de cada máquina: `docs/contexto/maquinas.md`.
 
@@ -72,7 +72,8 @@ Comece pelo `README.md`. Caminhos relativos à raiz do repositório.
 
 | O que | Arquivo |
 |---|---|
-| Enunciado da task 2 (fora do git) | `task_multi_agentes.jpeg` |
+| Enunciado da task 2 (transcrição) | `docs/contexto/enunciado-task2.md` (imagem: `task_multi_agentes.jpeg`) |
+| Plano, referências e specs da task 2 | `docs/plano-task2.md`, `docs/referencias.md`, `docs/specs/` |
 | Escopo, briefing e missões | `docs/contexto/projeto.md` |
 | Máquinas, rede, acesso ao robô e itens em aberto | `docs/contexto/maquinas.md` |
 | Skills do Claude Code | `.claude/README.md` |
