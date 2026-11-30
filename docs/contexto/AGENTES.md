@@ -2,7 +2,7 @@
 
 Este arquivo reúne as regras que o Roberto já definiu para o Claude Code na máquina dele e que agentes de IA em outra máquina também precisam seguir. Leia inteiro antes de agir. Se uma regra aqui conflitar com um pedido, pare e pergunte ao Roberto.
 
-Origem: memória do Claude Code do Roberto, copiada em 2026-11-16 e revisada em 2026-11-18 e em 2026-11-26 (`specs/reformulacao-task1/SPEC.md`). Se a memória mudar, este arquivo pode ficar desatualizado.
+Origem: memória do Claude Code do Roberto, copiada em 2026-11-16 e revisada em 2026-11-18, 2026-11-26 e 2026-11-30 (recomeço do repositório para a task 2). Se a memória mudar, este arquivo pode ficar desatualizado.
 
 ## 1. Guardrails do TurtleBot 4 físico (obrigatórios)
 
@@ -23,21 +23,22 @@ Como aplicar:
 ## 2. Projeto e prazo
 
 - Roberto é bolsista no projeto AKCIT de Physical AI (INF-UFG, cerca de 10 meses).
-- Entrega da equipe: patrol control e integração de LLM no TurtleBot 4. Detalhes em `docs/contexto/projeto.md`.
-- Prazo informado: cerca de 1 mês e meio a partir de 2026-11-05, ou seja, por volta de 20/dez/2026. A data exata não foi confirmada.
+- Em andamento desde 2026-11-30: task 2, busca colaborativa com três TurtleBots 4. Enunciado: `task_multi_agentes.jpeg`; detalhes em `docs/contexto/projeto.md`.
+- Task 1 (patrulha e LLM no TurtleBot 4): encerrada no repositório, estado na tag `task1-concluida`. O prazo informado para ela era por volta de 20/dez/2026, sem data confirmada. O prazo da task 2 não foi informado.
 - Carga: cerca de 8 horas por semana.
-- Priorize o que serve a essas duas missões e deixe o resto para depois.
+- Priorize o que o enunciado da task 2 pede e deixe o resto para depois.
 - Pendência em aberto: "pronto" significa em simulação ou no robô real? Não assuma.
 
-## 3. Distro e simulação (ADR-001 e ADR-003)
+## 3. Distro, simulação e validação
 
-- Tudo é **ROS 2 Humble**, o mesmo do robô (`docs/decisoes/ADR-001-ros2-humble.md`).
-- Não há simulação no repositório até a task 2 (`docs/decisoes/ADR-003-sem-simulacao-ate-a-task2.md`). Valida-se com `tests/` e no robô, primeiro sem mover: `scripts/patrulha.sh --verificar-localizacao` e `scripts/llm.sh` com freio.
+- Tudo é **ROS 2 Humble**, o mesmo do robô.
+- Simulação na task 2: ainda não decidida. Não assuma que existe nem que está descartada.
+- Valida-se primeiro sem mover o robô: parte pura em testes sem ROS, depois leitura de tópicos e verificação de localização e Nav2 sem enviar meta.
 - Papel de cada máquina: `docs/contexto/maquinas.md`.
 
 ## 4. Limite de memória
 
-O limite abaixo vale **só para o notebook do Roberto** (7,4 GiB de RAM e GPU Intel integrada), que só roda o L0 (Python puro, sem ROS). Ele já travou durante um `docker build` sem limite. O PC do laboratório simula e tem outros recursos.
+O limite abaixo vale **só para o notebook do Roberto** (7,4 GiB de RAM e GPU Intel integrada), que só roda Python puro, sem ROS. Ele já travou durante um `docker build` sem limite. O PC do laboratório tem outros recursos.
 
 - No notebook, nunca rode `docker build` nem processos pesados sem limite de memória.
 - Use `docker run --memory=X --memory-swap=X`. Para instalar pacotes, use `docker commit` em vez de `docker build`.
@@ -60,7 +61,7 @@ Ele é iniciante em robótica. Um plano com termos soltos e sem links já foi cr
 Pedido do Roberto, que vale para toda tarefa, nesta máquina e no PC do laboratório:
 
 - **Documento por tarefa.** Ao fim de cada tarefa, crie `docs/tarefas/AAAA-MM-DD-<nome>.md` com a data e a explicação detalhada do pipeline: o que foi feito, em qual arquivo, para que serve, como foi verificado e o que não foi. Abra com a resposta direta, e termine com o efeito prático. Sem analogias.
-- **Registro.** Uma linha por tarefa (data, tarefa, documento) na tabela de `docs/tarefas/README.md`. O que mudou fica no documento da tarefa; a tabela só aponta.
+- **Registro.** Uma linha por tarefa (data, tarefa, documento) numa tabela no `README.md` da pasta `docs/tarefas/`, criado junto com o primeiro documento. O que mudou fica no documento da tarefa; a tabela só aponta.
 - **Código comentado na medida certa.** Comente o porquê das escolhas e o que não é óbvio. Não comente o que o código já diz.
 - **Documentação oficial.** Siga a documentação oficial (TurtleBot 4, ROS 2, Nav2, Create 3, slam_toolbox) e cite a página no código ou no documento quando um comando vier dela.
 - **Caminhos citados.** Todo caminho entre crases em documento vivo precisa existir. Ao mover ou apagar um arquivo, procure quem o cita com `git grep`.
@@ -71,14 +72,10 @@ Comece pelo `README.md`. Caminhos relativos à raiz do repositório.
 
 | O que | Arquivo |
 |---|---|
-| Como rodar (índice dos guias) | `docs/guias/como-rodar.md` |
-| O que está em aberto | `docs/contexto/pendencias.md` |
-| Skills e subagentes do Claude Code | `.claude/README.md` |
-| Como acessar o robô | `docs/guias/acesso-ao-robo.md` |
+| Enunciado da task 2 (fora do git) | `task_multi_agentes.jpeg` |
 | Escopo, briefing e missões | `docs/contexto/projeto.md` |
-| Máquinas, rede e papel de cada uma | `docs/contexto/maquinas.md` |
-| Stack e fontes | `docs/contexto/stack.md` |
-| Decisões (ADRs e antigas) | `docs/decisoes/README.md` |
-| O que foi feito, por tarefa | `docs/tarefas/README.md` |
-| Histórico anterior a 26/11 | a tag `task1-concluida` |
-| Specs | `specs/README.md` |
+| Máquinas, rede, acesso ao robô e itens em aberto | `docs/contexto/maquinas.md` |
+| Skills do Claude Code | `.claude/README.md` |
+| Mapa do laboratório e pontos medidos | `mapas/` |
+| Decisões, guias e documentos por tarefa | `docs/decisoes/`, `docs/guias/`, `docs/tarefas/` |
+| Tudo da task 1 (código, guias, ADRs) | a tag `task1-concluida` e a branch `refactor/reformulacao-task1` |

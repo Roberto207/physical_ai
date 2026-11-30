@@ -1,8 +1,6 @@
 # Pontos no `mapa_lab_novo`
 
-Medidos no referencial `map`, em metros. Os graus (`yaw`) anotados **não são usados**: a patrulha e o LLM calculam a orientação pela direção do ponto seguinte. Os valores usados no código ficam em `robo.py` (`DOCA` e `PONTOS`): ao mudar um, mude nos dois.
-
-Os nomes pelos quais a LLM reconhece cada ponto estão em `LOCAIS`, no `llm/interpretar.py`.
+Medidos no referencial `map`, em metros. Na task 1, os graus (`yaw`) anotados **não foram usados**: a orientação era calculada pela direção do ponto seguinte. A doca medida é a do ponto inicial.
 
 ```text
 ponto inicial

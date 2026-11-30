@@ -5,4 +5,3 @@ images/
 # Cache do Python e do pytest
 __pycache__/
 .pytest_cache/
-
