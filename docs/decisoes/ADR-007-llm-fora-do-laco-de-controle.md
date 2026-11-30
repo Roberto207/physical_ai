@@ -1,6 +1,6 @@
 # ADR-007: LLM decide o plano; relógio, retorno e confirmação são regras fixas
 
-**Status:** Aceito
+**Status:** Substituído em parte pelo ADR-010 (itens 1 e 2); o item 3 continua valendo
 **Data:** 2026-11-30
 
 ## Contexto

@@ -68,7 +68,7 @@ Regras que valem para **toda** spec e todo passo de implementação:
 flowchart LR
   subgraph PC["PC do laboratório"]
     LLM["Ollama (LLM central,<br/>tool calling)"]
-    C["coordenador.py<br/>memória + regras fixas"]
+    C["coordenador.py<br/>agente orquestrador, memória<br/>e regras fixas"]
     A1["agente.py robot1"]
     A2["agente.py robot2"]
     A3["agente.py robot3"]
@@ -96,21 +96,23 @@ O mesmo diagrama vale para `robot2` e `robot3`; só as setas do `robot1` foram d
 
 ### 4.1 Fluxo de uma rodada
 
-1. **Início.** `coordenador.py --pedido "<texto>"` dispara o relógio de 10 min. A LLM converte o pedido em até 4 classes COCO com a ferramenta `interpretar_pedido`. Pedido fora da lista vira recusa registrada.
-2. **Saída das docas.** O coordenador ordena `undock` aos 3 agentes.
-3. **Busca distribuída.** A LLM distribui os setores do mapa entre os robôs (`distribuir_setores`). Cada agente percorre os pontos do próprio setor e, em cada ponto, gira para observar.
-4. **Detecção e aviso.** Uma detecção de classe pedida vira relato `localizado` com a posição no `map`.
-5. **Confirmação cruzada.** O coordenador escolhe outro robô (`pedir_confirmacao`) para ir a um ponto de observação perto do objeto. Os demais continuam a busca. Se o confirmador vê a mesma classe dentro da tolerância, o objeto passa a `concluido`.
-6. **Revisão.** A cada evento (objeto localizado ou concluído, setor esgotado, falha de navegação), a LLM pode redistribuir os setores (`revisar_plano`).
-7. **Retorno.** Acontece quando todos os objetos estão concluídos, ou quando a LLM decide (`retornar`), ou quando a **regra fixa** dispara: tempo restante ≤ tempo estimado de volta do robô mais distante + margem de acoplamento. Os 3 executam `dock`.
+Cada evento abre um **turno** do agente orquestrador: a LLM recebe o estado e todas as ferramentas, escolhe quais chamar, e o código valida, executa e devolve o resultado (ADR-010).
 
-### 4.2 O que é da LLM e o que é regra fixa (ADR-007)
+1. **Início.** `coordenador.py --pedido "<texto>"` dispara o relógio de 10 min. No primeiro turno, a LLM converte o pedido em até 4 classes COCO (`interpretar_pedido`). Pedido fora da lista vira recusa registrada.
+2. **Saída das docas.** O coordenador ordena `undock` aos 3 agentes.
+3. **Busca distribuída.** O orquestrador atribui setores (`atribuir_busca`). Cada agente percorre os pontos dos seus setores e, em cada ponto, gira para observar.
+4. **Detecção e aviso.** Um avistamento de classe pedida muda o objeto para `localizado`, com a posição no `map`.
+5. **Confirmação cruzada.** O orquestrador escolhe outro robô (`pedir_confirmacao`) para ir a um ponto de observação perto do objeto. A busca continua. Se o confirmador vê a mesma classe dentro da tolerância, o objeto passa a `concluido`; se dois robôs não o virem, a localização é descartada.
+6. **Revisão.** Em qualquer turno, o orquestrador pode reatribuir setores, pedir confirmação, esperar ou retornar.
+7. **Retorno.** Quando todos os objetos estão concluídos, quando o orquestrador decide (`retornar`) ou quando a **regra fixa** dispara: tempo restante ≤ tempo de volta do robô mais demorado + margem. Cada agente vai à frente da doca e executa `dock`. Se o coordenador parar de publicar, o agente retorna sozinho.
+
+### 4.2 O que é da LLM e o que é regra fixa (ADR-007 e ADR-010)
 
 | Decisão | Quem decide | Por quê |
 |---|---|---|
-| Quais classes o pedido significa | LLM | É linguagem natural |
-| Que setor cada robô busca, e quando redistribuir | LLM, com fallback "setor mais próximo livre" | O enunciado pede reasoning da LLM; o fallback cobre resposta inválida ou lenta |
-| Qual robô confirma | LLM, validada | O validador recusa o próprio detector |
+| Quais classes o pedido significa | Orquestrador (LLM) | É linguagem natural |
+| Qual ação tomar a cada evento: setores, confirmação, esperar, retorno antecipado | Orquestrador (LLM), validado; obrigação não cumprida no turno cai na regra | O enunciado pede reasoning da LLM; a regra cobre resposta inválida ou lenta |
+| Qual robô confirma | Orquestrador, validado | O validador recusa robô não elegível, inclusive o detector |
 | Ordem dos pontos dentro do setor (agente) | LLM do agente, com fallback "ponto mais próximo" | O agente é LLM (requisito 3) |
 | Relógio, retorno forçado, tolerância | Regra fixa | Erro aqui zera a rodada (validação obrigatória) |
 | Cada meta do Nav2 | Código (`TurtleBot4Navigator`) | A LLM fica fora do laço de controle |
@@ -131,6 +133,7 @@ O enunciado pede que os três robôs estejam no mesmo referencial. No ROS isso f
 | ROS 2 Humble em tudo | É o que roda nos robôs | ADR-001 (tag `task1-concluida`) |
 | Simulação no PC do lab, mundo `warehouse` oficial | 3 câmeras renderizadas não cabem no notebook; o warehouse vem com mapa pronto | `docs/decisoes/ADR-006-simulacao-pc-do-lab-warehouse.md` |
 | A LLM fora do laço de controle | O retorno no prazo não pode depender da latência da LLM | `docs/decisoes/ADR-007-llm-fora-do-laco-de-controle.md` |
+| O orquestrador é um agente LLM com laço de ferramentas | A LLM dirige a missão; o código valida e impõe limites | `docs/decisoes/ADR-010-orquestrador-agente-llm.md` |
 | Um coordenador e um agente por robô, com JSON em tópicos | Três `TurtleBot4Navigator` não convivem num processo | `docs/decisoes/ADR-008-processos-por-robo-e-coordenador.md` |
 | `yolo_ros` como percepção, com portão de validação | Detecta, usa profundidade e transforma para `map`; o mesmo pipeline serve ao real | `docs/decisoes/ADR-009-yolo-ros-como-percepcao.md` |
 | Primeiro o launch oficial como está; headless só se o RTF ficar ruim | Lei de Gall: primeiro o caminho simples de ponta a ponta | S1 |
@@ -162,9 +165,9 @@ O colega fez 1 robô físico, sem percepção nem coordenação, com cerca de 84
 |---|---|---|
 | S1 | ~330 | 500 |
 | S2 | ~270 | 400 |
-| S3 | ~780 | 1.100 |
+| S3 | ~970 | 1.100 |
 | S4 | ~250 | 350 |
-| **Total** | **~1.630** | **~2.350** |
+| **Total** | **~1.820** | **~2.350** |
 
 ### 6.3 Árvore alvo ao fim da semana 1
 
@@ -184,7 +187,7 @@ config/yolo.yaml                  S2  pipeline do yolo_ros (detecção + 3D em m
 launch/percepcao.launch.py        S2  um yolo_node por namespace, com TF remapeada
 medir_percepcao.py                S2  FPS e erro de posição por robô
 missao.py                         S2+S3  parte pura: avistamentos, fusão, estado, regras, esquemas
-llm.py                            S3  cliente Ollama com tool calling e validação
+llm.py                            S3  cliente Ollama e laço do turno do orquestrador
 coordenador.py                    S3  memória, regras fixas, LLM, registro JSONL
 agente.py                         S3  um processo por robô
 config/setores_warehouse.yaml     S3  setores e pontos de observação

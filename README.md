@@ -8,10 +8,11 @@ Ainda não há código: as specs da semana 1 estão em `docs/specs/`. A task 1 (
 
 ```text
 docs/plano-task2.md    plano de prosseguimento da task 2
+docs/arquitetura-prevista.md  nós, LLM, agentes, fluxo da rodada e variáveis
 docs/referencias.md    documentação oficial, código de referência e artigos
 docs/specs/      specs S1 a S4 (semana 1, simulação)
 docs/contexto/   enunciado, regras para agentes, projeto, máquinas e robôs
-docs/decisoes/   decisões de arquitetura (ADR-006 a 009)
+docs/decisoes/   decisões de arquitetura (ADR-006 a 010)
 docs/guias/      guias de uso (vazia)
 docs/tarefas/    um documento por tarefa
 mapas/           mapa do laboratório e pontos medidos

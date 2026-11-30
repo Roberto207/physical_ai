@@ -1,6 +1,6 @@
 # S1: mundo simulado com três TurtleBots 4
 
-**Status:** aprovada em 2026-11-30 (portão da skill `sdd`) · **Data:** 2026-11-30 · **Semana:** 1 (simulação) · **Depende de:** nada
+**Status:** aprovada em 2026-11-30 (portão da skill `sdd`); R5 revisto no mesmo dia (pose de aproximação antes do `dock`), aguardando aprovação · **Data:** 2026-11-30 · **Semana:** 1 (simulação) · **Depende de:** nada
 
 **Antes de implementar (pessoas e agentes):**
 
@@ -38,7 +38,7 @@ Subir, no PC do laboratório, o mundo `warehouse` oficial com três TurtleBots 4
 | R2 | QUANDO `scripts/sim.sh` for executado ENTÃO o sistema DEVE, em até 180 s de relógio, ter publicando em cada namespace `/robot1`, `/robot2` e `/robot3` os tópicos `scan`, `odom`, `oakd/rgb/preview/image_raw`, `oakd/rgb/preview/depth` e `oakd/rgb/preview/camera_info`, cada um com frequência maior que zero em `ros2 topic hz`. |
 | R3 | QUANDO `scripts/sim.sh` for executado ENTÃO, em até 180 s de relógio, cada `<ns>/dock_status` DEVE publicar `is_docked: true`. |
 | R4 | QUANDO `verificar.py` definir a pose inicial de um robô ENTÃO a pose em `<ns>/amcl_pose` DEVE ficar a no máximo 0,20 m e 10° da pose do robô no Gazebo, em até 30 s. |
-| R5 | QUANDO `verificar.py --mover --robo <ns>` for executado com só esse robô em movimento ENTÃO, em até 120 s, o `undock` e a ida ao ponto de ensaio do robô (campo `ensaio` em `config/robos_sim.yaml`, a pelo menos 2 m da doca) DEVEM terminar com `TaskResult.SUCCEEDED`, e o `dock` DEVE deixar `is_docked: true`. |
+| R5 | QUANDO `verificar.py --mover --robo <ns>` for executado com só esse robô em movimento ENTÃO, em até 120 s, o `undock`, a ida ao ponto de ensaio do robô (campo `ensaio` em `config/robos_sim.yaml`, a pelo menos 2 m da doca) e a volta à pose de aproximação da doca (campo `aproximacao`) DEVEM terminar com sucesso, e o `dock`, executado a partir da aproximação, DEVE deixar `is_docked: true`. |
 | R5b | QUANDO `verificar.py --mover` for executado para os três robôs ao mesmo tempo ENTÃO o resultado do R5 DEVE valer para os três, em até 180 s. |
 | R6 | QUANDO `objetos.py config/rodada_sim.yaml` for executado ENTÃO cada objeto listado DEVE existir no Gazebo a no máximo 0,05 m da pose (`x`, `y`) do arquivo. |
 | R7 | SE `objetos.py` for executado com objetos de uma rodada anterior no mundo ENTÃO o sistema NÃO DEVE manter nem duplicar os objetos anteriores. |
@@ -88,9 +88,9 @@ Estrutura plana, sem pacote `colcon` para o nosso código, como no ADR-004 da ta
 | `scripts/env.sh` | `docker run` comum: `--network host --ipc host --init`, X11, `-v <repo>:/work`; `ROS_DOMAIN_ID` e `ROS_LOCALHOST_ONLY` da simulação; checagem de RAM (R10) | ~30 |
 | `scripts/sim.sh` | Sobe `launch/sim.launch.py` no contêiner; `--sem-janela` só se R9 disparar | ~20 |
 | `launch/sim.launch.py` | Lê `config/robos_sim.yaml`; inclui o mundo e um spawn por robô, espaçados por `TimerAction` | ~60 |
-| `config/robos_sim.yaml` | `robot1`, `robot2`, `robot3` com `x`, `y` e `yaw` da doca e um ponto `ensaio` (R5); poses provisórias até P2 confirmar que o lugar está livre | ~10 |
+| `config/robos_sim.yaml` | `robot1`, `robot2`, `robot3` com `x`, `y` e `yaw` da doca, um ponto `ensaio` e a pose `aproximacao`, a cerca de 0,5 m da doca e de frente para ela (R5); poses provisórias até P2 confirmar o lugar livre e a distância em que o `dock` funciona | ~10 |
 | `robo.py` | Rotinas ROS de um robô, reusadas pela S3: carregar `robos_sim.yaml`; criar o `TurtleBot4Navigator(namespace)`; definir a pose inicial; esperar os servidores de ação **sem** `waitUntilNav2Active()` (issue navigation2 #4350) | ~70 |
-| `verificar.py` | CLI de verificação: sem `--mover` checa tópicos, doca e AMCL (R2 a R4); com `--mover` faz `undock → ponto → dock` (R5) | ~70 |
+| `verificar.py` | CLI de verificação: sem `--mover` checa tópicos, doca e AMCL (R2 a R4); com `--mover` faz `undock → ensaio → aproximação → dock` (R5) | ~70 |
 | `config/rodada_sim.yaml` | Objetos da rodada: `nome`, `classe` (COCO), `modelo` (URI do Fuel), `x`, `y`, `yaw` | ~15 |
 | `objetos.py` | Remove os objetos da rodada anterior e cria os da rodada atual (R6, R7) | ~50 |
 | `docs/guias/rodada-simulada.md` | Começo do guia de execução (entrega 1): construir a imagem, subir, verificar, pôr objetos | ~60 (doc) |
