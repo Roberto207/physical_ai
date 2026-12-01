@@ -122,7 +122,7 @@ R1 a R16 mantêm a numeração de 2026-11-30; R17 a R27 entraram na revisão.
 |---|---|
 | R25 | ENQUANTO `/missao/estado` indicar `retorno`, o agente não acoplado DEVE estar executando o retorno, mesmo sem ter recebido a ordem. |
 | R26 | SE o agente, com a rodada em andamento, ficar `TEMPO_SEM_COORDENADOR` sem receber `/missao/estado` ENTÃO ele DEVE iniciar o retorno. |
-| R27 | ENQUANTO houver rodada, cada agente DEVE publicar o relato `estado` pelo menos 1 vez por segundo. SE o coordenador ficar `TEMPO_SEM_AGENTE` sem relato de um agente ENTÃO DEVE marcá-lo indisponível, liberar seus setores e sua confirmação e gerar o evento. Quando os relatos voltarem, o robô volta a ficar disponível. |
+| R27 | ENQUANTO estiver em execução, inclusive antes do início da rodada, cada agente DEVE publicar o relato `estado` pelo menos 1 vez por segundo. SE, durante uma rodada, o coordenador ficar `TEMPO_SEM_AGENTE` sem relato de um agente ENTÃO DEVE marcá-lo indisponível, liberar seus setores e sua confirmação e gerar o evento. Quando os relatos voltarem, o robô volta a ficar disponível. |
 
 **Registro**
 

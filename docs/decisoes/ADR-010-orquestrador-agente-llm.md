@@ -5,7 +5,7 @@
 
 ## Contexto
 
-No ADR-007, o código decide quando consultar a LLM e oferece uma ferramenta por ponto de decisão. A LLM só preenche argumentos: não há agente orquestrador, como pedem "Coordenador + um agente por robô" e o reasoning do enunciado.
+No ADR-007, o código decide quando consultar a LLM e oferece uma ferramenta por decisão. A LLM só preenche argumentos: não há agente orquestrador, como pedem "Coordenador + um agente por robô" e o reasoning do enunciado.
 
 ## Decisão
 
@@ -25,7 +25,7 @@ No ADR-007, o código decide quando consultar a LLM e oferece uma ferramenta por
 ## Consequências
 
 ### Positivas
-- Um turno combina várias ações; a recusa permite correção.
+- Um turno combina ações; a recusa permite correção.
 
 ### Negativas
 - Mais chamadas e latência; testes mais difíceis.
