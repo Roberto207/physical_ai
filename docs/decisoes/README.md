@@ -8,6 +8,7 @@ Registro do que foi decidido e por quê. Atualizar quando algo mudar.
 |---|---|---|
 | [ADR-001](ADR-001-ros2-humble.md) | Todas as imagens em ROS 2 Humble. O Jazzy fica na tag git `jazzy-final` e nas imagens `physical-ai:jazzy-<alvo>` | 2026-11-18 |
 | [ADR-002](ADR-002-gazebo-principal-no-pc-do-lab.md) | O Gazebo (Ignition Fortress) sem janela no PC do lab é o simulador principal. O `nav2_loopback_sim` é vendorizado e continua como L1 de injeção de falhas | 2026-11-18 |
+| [ADR-003](ADR-003-task1-task2.md) | Uma pasta por task: a task 1 vai para `task1/` e a task 2 (do Isac, enxuta) para `task2/` | 2026-12-03 |
 
 ## Decisões de 2026-11-25
 
